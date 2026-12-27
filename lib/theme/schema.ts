@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { getContrastRatio, getLuminance } from './contrast'
 
 const hex = z.string().regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/)
+const hexAlpha = z.string().regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/)
 const scale = z.object({
     _100: hex,
     _200: hex,
@@ -17,7 +18,7 @@ const scale = z.object({
 type Scale = z.infer<typeof scale>
 const optionalShades = scale.partial({ _600: true, _700: true, _800: true, _900: true })
 const accent = optionalShades.extend({ _700: hex })
-const bubble = z.object({ background: hex, border: hex }).partial()
+const bubble = z.object({ background: hexAlpha, border: hexAlpha }).partial()
 const code = z.object({ background: hex, text: hex }).partial()
 const markdown = z.object({
     quote: hex.optional(),
